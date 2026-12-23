@@ -34,8 +34,8 @@ export const JEJAK: Titik[] = [
     isi: d('Officially received my degree, one month before starting work.', 'Resmi diwisuda, satu bulan sebelum mulai bekerja.') },
   { ukuran: 'besar', waktu: d('Oct 2026 – present', 'Okt 2026 – sekarang'), judul: d('IT Risk, Governance and Compliance', 'IT Risk, Governance and Compliance'), tempat: d('PT Askrindo', 'PT Askrindo'),
     isi: d('Manage the IT risk register, risk appetite, key risk indicators and mitigation, and keep ISO 22301 and ISO 9001 evidence ready for audit.', 'Mengelola register risiko TI, selera risiko, indikator risiko utama, dan mitigasi, serta menjaga bukti ISO 22301 dan ISO 9001 siap diaudit.') },
-  { ukuran: 'depan', besar: '100', waktu: d('Next', 'Berikutnya'), judul: d('100 projects across industries', '100 proyek lintas industri'), tempat: d('Built in public', 'Dikerjakan terbuka'),
-    isi: d('From hospitals to nickel smelters: one real problem and one usable result each.', 'Dari rumah sakit sampai smelter nikel: satu masalah nyata dan satu hasil yang bisa dipakai untuk setiap proyek.') },
+  { ukuran: 'depan', besar: '2027', waktu: d('Next, finishing in 2027', 'Berikutnya, selesai di 2027'), judul: d('100 risk management projects', '100 proyek manajemen risiko'), tempat: d('Across industries, built in public', 'Lintas industri, dikerjakan terbuka'),
+    isi: d('One real risk problem and one usable result each, from hospitals to nickel smelters. Target: all 100 done in 2027.', 'Satu masalah risiko nyata dan satu hasil yang bisa dipakai per proyek, dari rumah sakit sampai smelter nikel. Target: seluruhnya selesai di 2027.') },
   { ukuran: 'depan', besar: 'S', waktu: d('The goal', 'Tujuan'), judul: d('S-tier risk professional', 'Profesional risiko S-tier'), tempat: d('Still climbing', 'Masih mendaki'),
     isi: d('Someone boards trust to say which risks are worth taking, and why.', 'Orang yang dipercaya direksi untuk mengatakan risiko mana yang layak diambil, dan alasannya.') },
 ];
