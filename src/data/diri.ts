@@ -87,7 +87,7 @@ export const PUBLIKASI = [
 ];
 // "pola" = sel yang menyala pada kisi 5 x 5 kecil di tiap kartu (nomor 0 sampai 24)
 export const KEAHLIAN_KHUSUS = [
-  { nama: d('Adaptive', 'Adaptif'), isi: d('Moved between ERP, marketing, teaching and IT risk, and delivered in each.', 'Berpindah antara ERP, pemasaran, pengajaran, dan risiko TI, dan memberi hasil di setiap bidang.'), pola: [2, 6, 8, 10, 12, 14, 16, 18, 22] },
+  { nama: d('Adaptive', 'Adaptif'), isi: d('Open to the many possibilities ahead, and able to adjust as situations and conditions change.', 'Sangat terbuka pada berbagai kemungkinan di masa depan, dan mampu mengikuti situasi serta kondisi yang berubah.'), pola: [2, 6, 8, 10, 12, 14, 16, 18, 22] },
   { nama: d('Risk management', 'Manajemen risiko'), isi: d('Risk registers, risk appetite, key risk indicators and mitigation, from assessment to report.', 'Register risiko, selera risiko, indikator risiko utama, dan mitigasi, dari penilaian sampai laporan.'), pola: [2, 3, 4, 8, 9, 14] },
 ];
 export const KEAHLIAN = [
