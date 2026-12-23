@@ -85,6 +85,11 @@ export const PUBLIKASI = [
   { tahun: '2026', judul: 'A Zero Trust Security Architecture for IoT and Cloud: Conceptualizing a Risk Mitigation Program for Digital Twins in the Aerospace Industry', di: 'IEEE, ICISS', url: 'https://doi.org/10.1109/ICISS71466.2026.11715037' },
   { tahun: '2025', judul: 'Risk Management and Information Security: Panduan Penyusunan Skenario Risiko dan Scoping Asesmen Risiko', di: 'Preprint, ResearchGate', url: 'https://doi.org/10.13140/RG.2.2.13361.65128' },
 ];
+// "pola" = sel yang menyala pada kisi 5 x 5 kecil di tiap kartu (nomor 0 sampai 24)
+export const KEAHLIAN_KHUSUS = [
+  { nama: d('Adaptive', 'Adaptif'), isi: d('Moved between ERP, marketing, teaching and IT risk, and delivered in each.', 'Berpindah antara ERP, pemasaran, pengajaran, dan risiko TI, dan memberi hasil di setiap bidang.'), pola: [2, 6, 8, 10, 12, 14, 16, 18, 22] },
+  { nama: d('Risk management', 'Manajemen risiko'), isi: d('Risk registers, risk appetite, key risk indicators and mitigation, from assessment to report.', 'Register risiko, selera risiko, indikator risiko utama, dan mitigasi, dari penilaian sampai laporan.'), pola: [2, 3, 4, 8, 9, 14] },
+];
 export const KEAHLIAN = [
   { nama: d('Governance and compliance', 'Tata kelola dan kepatuhan'), isi: ['COBIT 2019', 'ISO/IEC 27000 series', 'ISO 22301', 'ISO 9001'] },
   { nama: d('Security and risk', 'Keamanan dan risiko'), isi: ['ISO/IEC 27005', 'NIST SP 800-207 Zero Trust', 'AI Risk Management Framework'] },

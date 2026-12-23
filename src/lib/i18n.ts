@@ -44,7 +44,7 @@ const en = {
     lockedH: 'This result is not published yet', lockedP: 'When the project is finished, you will be able to read and download the result here. New results are announced on LinkedIn.', follow: 'Follow on LinkedIn',
     result: 'Result', files: 'Files', download: 'Download', view: 'Open in a new tab', post: 'Read the LinkedIn post', prev: 'Previous', next: 'Next', finished: 'Finished', map: 'Position in the grid', data: 'Uses a fictional company or public data.',
   },
-  extra: { pub: 'Publications', skills: 'Skills', certs: 'Certifications', langs: 'Languages', langsV: 'Indonesian (native), English', read: 'Read the paper' },
+  extra: { pub: 'Publications', khusus: 'Specific skills', skills: 'Skills', certs: 'Certifications', langs: 'Languages', langsV: 'Indonesian (native), English', read: 'Read the paper' },
   contact: { h: 'Have a risk worth talking about?', p: 'Email is the fastest way to reach me.', email: 'Send an email', linkedin: 'Connect on LinkedIn' },
   e404: { h: 'This page does not exist', p: 'The address may have changed. The full project list is on the home page.', a: 'Go to the home page' },
 };
@@ -88,7 +88,7 @@ const id: typeof en = {
     lockedH: 'Hasil proyek ini belum terbit', lockedP: 'Setelah proyek selesai, hasilnya bisa dibaca dan diunduh di sini. Hasil baru diumumkan lewat LinkedIn.', follow: 'Ikuti di LinkedIn',
     result: 'Hasil', files: 'Berkas', download: 'Unduh', view: 'Buka di tab baru', post: 'Baca posting LinkedIn', prev: 'Sebelumnya', next: 'Berikutnya', finished: 'Selesai', map: 'Posisi di kisi', data: 'Memakai perusahaan fiktif atau data publik.',
   },
-  extra: { pub: 'Publikasi', skills: 'Keahlian', certs: 'Sertifikasi', langs: 'Bahasa', langsV: 'Indonesia (penutur asli), Inggris', read: 'Baca makalah' },
+  extra: { pub: 'Publikasi', khusus: 'Keahlian khusus', skills: 'Keahlian', certs: 'Sertifikasi', langs: 'Bahasa', langsV: 'Indonesia (penutur asli), Inggris', read: 'Baca makalah' },
   contact: { h: 'Punya risiko yang perlu dibicarakan?', p: 'Email adalah cara tercepat menghubungi saya.', email: 'Kirim email', linkedin: 'Terhubung di LinkedIn' },
   e404: { h: 'Halaman ini tidak ada', p: 'Alamatnya mungkin sudah berubah. Daftar lengkap proyek ada di beranda.', a: 'Ke beranda' },
 };

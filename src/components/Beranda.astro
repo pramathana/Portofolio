@@ -5,7 +5,7 @@ import Judul from './Judul.astro';
 import Rupa from './Rupa.astro';
 import { t, url, aset, type Lang } from '../lib/i18n';
 import { semuaProyek, rumpun, RUMPUN } from '../lib/proyek';
-import { DIRI, JEJAK, KARYA, PUBLIKASI, KEAHLIAN, SERTIFIKASI } from '../data/diri';
+import { DIRI, JEJAK, KARYA, PUBLIKASI, KEAHLIAN_KHUSUS, KEAHLIAN, SERTIFIKASI } from '../data/diri';
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang), proyek = await semuaProyek(), selesai = proyek.filter((p) => p.data.status === 'done').length;
 const j = (p: any, k: string) => p.data[`${k}_${lang}`] as any;
@@ -94,6 +94,7 @@ const luar = { target: '_blank', rel: 'noopener' };
 
   <section class="lebar lain" style="padding-block:clamp(3rem,6vw,5rem) clamp(4rem,8vw,7rem)">
     <div><Judul teks={s.extra.pub} /><ul class="pub">{PUBLIKASI.map((p) => <li><a href={p.url} {...luar}>{p.judul}</a><span>{p.di}, {p.tahun}</span></li>)}</ul></div>
+    <div><Judul teks={s.extra.khusus} /><ul class="khusus">{KEAHLIAN_KHUSUS.map((k) => <li><span class="mini" aria-hidden="true">{Array.from({ length: 25 }, (_, i) => <i class:list={[k.pola.includes(i) && 'y']} style={`--i:${(i % 5) + Math.floor(i / 5)}`} />)}</span><div><h3>{k.nama[lang]}</h3><p>{k.isi[lang]}</p></div></li>)}</ul></div>
     <div><Judul teks={s.extra.skills} /><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.8rem 3rem">{KEAHLIAN.map((k) => <div class="kel" style="margin:0"><h3>{k.nama[lang]}</h3><p>{k.isi.join(', ')}</p></div>)}<div class="kel" style="margin:0"><h3>{s.extra.langs}</h3><p>{s.extra.langsV}</p></div></div></div>
     <div class="sert"><Judul teks={s.extra.certs} /><ul>{SERTIFIKASI.map((c) => <li style="margin-top:.5rem">{c}</li>)}</ul></div>
   </section>
