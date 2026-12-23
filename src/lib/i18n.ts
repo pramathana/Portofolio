@@ -8,7 +8,7 @@ export const aset = (path: string) => `${BASE}${path}`;
 const en = {
   nav: { about: 'About', journey: 'Journey', work: 'Work', projects: '100 projects', contact: 'Contact', menu: 'Menu', theme: 'Colour theme', home: 'Home', skip: 'Skip to content', lang: 'Bahasa Indonesia' },
   meta: {
-    title: 'Stefanus Jesano Pramathana, IT risk and GRC',
+    title: 'Portofolio S-Tier Risk Management Professional',
     desc: 'IT risk, governance and compliance. Career journey, featured work, and 100 risk projects built in public.',
   },
   hero: {
@@ -52,7 +52,7 @@ const en = {
 const id: typeof en = {
   nav: { about: 'Tentang', journey: 'Perjalanan', work: 'Karya', projects: '100 proyek', contact: 'Kontak', menu: 'Menu', theme: 'Tema warna', home: 'Beranda', skip: 'Langsung ke isi', lang: 'English' },
   meta: {
-    title: 'Stefanus Jesano Pramathana, risiko TI dan GRC',
+    title: 'Portofolio S-Tier Risk Management Professional',
     desc: 'Risiko TI, tata kelola, dan kepatuhan. Perjalanan karir, karya unggulan, dan 100 proyek risiko yang dikerjakan secara terbuka.',
   },
   hero: {
