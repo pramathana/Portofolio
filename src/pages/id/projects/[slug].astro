@@ -1,0 +1,6 @@
+---
+import HalProyek from '../../../components/HalProyek.astro';
+import { semuaProyek } from '../../../lib/proyek';
+export const getStaticPaths = async () => (await semuaProyek()).map((proyek) => ({ params: { slug: proyek.id }, props: { proyek } }));
+---
+<HalProyek lang="id" proyek={Astro.props.proyek} />

@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import Dasar from '../layouts/Dasar.astro';
+import { t, url, type Lang } from '../lib/i18n';
+import { semuaProyek, berkasProyek, ukuranBerkas, rumpun, type Proyek } from '../lib/proyek';
+import { DIRI } from '../data/diri';
+const { lang, proyek: p } = Astro.props as { lang: Lang; proyek: Proyek };
+const s = t(lang), d = p.data, j = (x: any, k: string) => x.data[`${k}_${lang}`] as any, semua = await semuaProyek(), i = d.nomor - 1, beres = d.status === 'done';
+const sebelum = semua[(i + 99) % 100], sesudah = semua[(i + 1) % 100];
+const berkas = berkasProyek(p), alamat = (f: string) => url(`/files/${p.id}/${f.split('/').map(encodeURIComponent).join('/')}`);
+const cari = (re: RegExp) => berkas.filter((f) => re.test(f));
+// Pratinjau: dasbor HTML didahulukan, lalu PDF, lalu semua gambar
+const html = cari(/^index\.html?$/i)[0] ?? cari(/^[^/]+\.html?$/i)[0], pdf = cari(/\.pdf$/i)[0], gambar = cari(/^[^/]+\.(png|jpe?g|webp|svg)$/i), ringkas = j(p, 'ringkasan') || d.ringkasan_en || d.ringkasan_id;
+const unduh = berkas.filter((f) => !f.includes('/') && (!html || !/\.(css|js|json)$/i.test(f)));
+const { Content } = await render(p); const adaIsi = beres && !!p.body?.trim();
+const tgl = d.selesai && !isNaN(+new Date(d.selesai)) ? new Date(d.selesai).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+const nr = rumpun(d.nomor), luar = { target: '_blank', rel: 'noopener' };
+---
+<Dasar lang={lang} judul={`${j(p, 'judul')} | Jesano`} deskripsi={ringkas || `${j(p, 'hasil')}. ${j(p, 'industri')}. ${j(p, 'framework').join(', ')}.`} path={`/projects/${p.id}/`}>
+  <div class:list={['blok', beres && 'selesai']}><div class="lebar">
+    <a class="kembali" href={url('/', lang) + '#projects'}>{s.project.back}</a>
+    <div class="atas"><p class="no" aria-hidden="true">{d.nomor}</p><div class="peta-kecil" aria-hidden="true">{semua.map((x) => <i class:list={[x.data.status === 'done' && 'y', x === p || x.id === p.id ? 'ini' : '']} />)}</div></div>
+    <h1>{j(p, 'judul')}</h1><p class="tanda">{beres ? s.projects.done : s.projects.planned}</p>
+  </div></div>
+  <div class="lebar dua">
+    <dl class="meta">
+      <div><dt>{s.project.output}</dt><dd>{j(p, 'hasil')}</dd></div><div><dt>{s.project.industry}</dt><dd>{j(p, 'industri')}</dd></div>
+      <div><dt>{s.project.category}</dt><dd>{j(p, 'kategori')}<br /><span class="redup">{lang === 'id' ? nr.idn : nr.en}</span></dd></div><div><dt>{s.project.level}</dt><dd>{s.project.lv[d.tingkat]}</dd></div>
+      <div><dt>{s.project.frameworks}</dt><dd><ul>{j(p, 'framework').map((f: string) => <li>{f}</li>)}</ul></dd></div>
+      {beres && tgl && <div><dt>{s.project.finished}</dt><dd>{tgl}</dd></div>}
+    </dl>
+    {!beres ? <section class="kunci"><div class="sel-kunci" aria-hidden="true">{Array.from({ length: 36 }, (_, n) => <i style={`--i:${(n * 7) % 31}`} />)}</div><h2>{s.project.lockedH}</h2><p>{s.project.lockedP}</p><a class="tombol" href={DIRI.linkedin} {...luar}>{s.project.follow}</a></section>
+    : <section class="isi-hasil"><h2>{s.project.result}</h2>{ringkas && <p class="ringkas">{ringkas}</p>}
+      {html ? <><iframe class="pratinjau" src={alamat(html)} title={j(p, 'hasil')} loading="lazy"></iframe><p><a class="taut" href={alamat(html)} {...luar}>{s.project.view}</a></p></> : pdf && <><iframe class="pratinjau" src={alamat(pdf)} title={j(p, 'hasil')} loading="lazy"></iframe><p><a class="taut" href={alamat(pdf)} {...luar}>{s.project.view}</a></p></>}
+      {gambar.map((g) => <img class="pratinjau" src={alamat(g)} alt={j(p, 'hasil')} loading="lazy" />)}
+      {adaIsi && <div class="prosa"><Content /></div>}
+      {unduh.length > 0 && <div class="berkas"><h2>{s.project.files}</h2><ul style="margin-top:1rem">{unduh.map((f) => <li><b>{f}</b><span class="redup">{ukuranBerkas(p.id, f)}</span><a class="taut" href={alamat(f)} download aria-label={`${s.project.download} ${f}`}>{s.project.download}</a></li>)}</ul></div>}
+      {d.linkedin && <a class="tombol" style="justify-self:start" href={d.linkedin} {...luar}>{s.project.post}</a>}
+    </section>}
+  </div>
+  <div class="lebar akhir"><nav class="samping" aria-label={s.nav.projects}><a data-buka href={url(`/projects/${sebelum.id}/`, lang)}><span>{s.project.prev}</span><b>{j(sebelum, 'judul')}</b></a><a data-buka href={url(`/projects/${sesudah.id}/`, lang)}><span>{s.project.next}</span><b>{j(sesudah, 'judul')}</b></a></nav><p class="redup" style="margin-top:1.5rem">{s.project.data}</p></div>
+</Dasar>

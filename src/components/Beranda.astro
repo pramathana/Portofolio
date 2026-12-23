@@ -1,0 +1,106 @@
+---
+import fs from 'node:fs';
+import Dasar from '../layouts/Dasar.astro';
+import Judul from './Judul.astro';
+import Rupa from './Rupa.astro';
+import { t, url, aset, type Lang } from '../lib/i18n';
+import { semuaProyek, rumpun, RUMPUN } from '../lib/proyek';
+import { DIRI, JEJAK, KARYA, PUBLIKASI, KEAHLIAN, SERTIFIKASI } from '../data/diri';
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang), proyek = await semuaProyek(), selesai = proyek.filter((p) => p.data.status === 'done').length;
+const j = (p: any, k: string) => p.data[`${k}_${lang}`] as any;
+const tautProyek = (id: string) => url(`/projects/${id}/`, lang);
+const adaCV = fs.existsSync('public/cv-web.pdf');
+const nr = (r: (typeof RUMPUN)[number]) => (lang === 'id' ? r.idn : r.en);
+const dataHero = JSON.stringify(proyek.map((p) => ({ u: tautProyek(p.id), j: j(p, 'judul'), s: p.data.status === 'done' ? s.projects.done : s.projects.planned, d: p.data.status === 'done' }))).replace(/</g, '\\u003c');
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: DIRI.nama, jobTitle: 'IT Risk, Governance and Compliance', worksFor: { '@type': 'Organization', name: 'PT Askrindo' }, alumniOf: 'Telkom University', sameAs: [DIRI.linkedin], url: new URL(url('/', lang), Astro.site).href });
+const luar = { target: '_blank', rel: 'noopener' };
+---
+<Dasar lang={lang} judul={s.meta.title} deskripsi={s.meta.desc} path="/" beranda>
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonld} />
+
+  <section class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cadangan" aria-hidden="true">{proyek.map((p) => <i class:list={[p.data.status === 'done' && 'ya']} />)}</div>
+    <div class="lebar hero-isi">
+      <h1 aria-label={DIRI.nama}>{DIRI.nama.split(' ').map((k, i) => <span aria-hidden="true" style={`--i:${i}`}>{k}</span>)}</h1>
+      <p class="tag" style="--i:3">{s.hero.tag}</p>
+      <p class="peran" style="--i:4">{s.hero.role}</p>
+      <div class="aksi" style="--i:5"><a class="tombol" href="#projects">{s.hero.browse}</a><a class="tombol garis" href={DIRI.linkedin} {...luar}>{s.hero.linkedin}</a></div>
+      <p class="hitung" style={`--i:6;--n:${selesai}`}><i aria-hidden="true"></i>{s.hero.count(selesai)}</p>
+    </div>
+    <p class="petunjuk" data-sentuh={s.hero.hintTouch}>{s.hero.hint}</p>
+    <div class="label3d" aria-hidden="true"></div>
+    <button class="lewati">{s.hero.skip}</button>
+    <script id="data-hero" type="application/json" is:inline set:html={dataHero} />
+  </section>
+
+  <section id="about" class="lebar tentang" style="padding-top:clamp(4rem,9vw,8rem)">
+    <div class="potret">
+      <div class="kisi" aria-hidden="true">{Array.from({ length: 90 }, (_, i) => { const a = Math.abs(Math.sin(i * 91.7) * 4373.13) % 1; return <i class:list={[a > 0.45 && 'a']} style={`--p:${Math.round((a - 0.4) * 130 * (0.35 + Math.floor(i / 10) / 9))}%`} />; })}</div>
+      <div class="foto"><img src={aset('/img/jesano.webp')} width="1100" height="903" alt={s.about.alt} /><canvas aria-hidden="true"></canvas></div>
+    </div>
+    <div class="teks"><Judul teks={s.about.h} />{s.about.p.map((p) => <p>{p}</p>)}{adaCV && <a class="tombol" href={aset('/cv-web.pdf')} download>{s.about.cv}</a>}</div>
+  </section>
+
+  <div class="muka" style="height:0"></div>
+  <canvas class="larut" data-ke="--sf" aria-hidden="true"></canvas>
+  <section id="journey" class="muka jejak">
+    <div class="panggung"><p class="tahun" aria-hidden="true">2022</p>
+      <div class="lebar kepala-jejak"><Judul teks={s.journey.h} /><p class="pengantar">{s.journey.p}</p></div>
+      <div class="lebar">
+        <div class="titik-daftar">
+          <span class="isi-garis" aria-hidden="true"></span>
+          <svg class="tangga" aria-hidden="true" preserveAspectRatio="none"><defs><clipPath id="potong"><rect x="0" y="0" width="0" height="4000" /></clipPath></defs><path /><path class="nanti" /><g clip-path="url(#potong)"><path class="nyala" /><path class="nyala nanti" /></g></svg>
+          <span class="ujung" aria-hidden="true"></span>
+          <ol>{JEJAK.map((x) => <li class:list={['titik', x.ukuran]} data-tahun={x.besar ?? x.waktu.en.match(/\d{4}/)![0]}><span class="sel" aria-hidden="true"></span><div class="kotak"><button aria-expanded="true"><span class="waktu">{x.waktu[lang]}</span><h3>{x.judul[lang]}<span class="tempat">{x.tempat[lang]}</span></h3></button><div class="rinci"><p>{x.isi[lang]}</p></div></div></li>)}</ol>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="muka"><canvas class="larut" data-ke="--bg" aria-hidden="true"></canvas></div>
+
+  <section id="work" class="lebar" style="padding-block:clamp(3rem,6vw,5rem) clamp(4rem,9vw,8rem)">
+    <Judul teks={s.work.h} /><p class="pengantar">{s.work.p}</p>
+    <div class="panel-karya">{KARYA.map((k, i) => <article class:list={['karya', i === 0 && 'on']}>
+      <button class="buka-panel" aria-expanded={i === 0 ? 'true' : 'false'}><span>{k.singkat[lang]}</span></button>
+      <div class="badan"><div class="rupa"><Rupa karya={k} lang={lang} /></div><div class="ket"><div><h3>{k.judul[lang]}</h3><p>{k.ringkas[lang]}</p></div><a class="tombol" data-buka href={url(`/work/${k.slug}/`, lang)}>{s.work.open}</a></div></div>
+    </article>)}</div>
+  </section>
+
+  <canvas class="larut" data-ke="--sf" aria-hidden="true"></canvas>
+  <section id="projects" class="muka" style="padding-block:clamp(3rem,6vw,5rem) clamp(3rem,6vw,5rem)"><div class="lebar">
+    <Judul teks={s.projects.h} /><p class="pengantar">{s.projects.p}</p>
+    <div class="alat-proyek">
+      <div class="cari"><label for="cari">{s.projects.search}</label><input id="cari" type="search" placeholder={s.projects.searchPh} autocomplete="off" /></div>
+      <p class="jumlah" data-pola={s.projects.match('#' as any)} aria-live="polite">{s.projects.match(100)}</p>
+      <div class="tampil" role="group" aria-label={s.projects.view}><button data-v="kisi" aria-pressed="true">{s.projects.grid}</button><button data-v="daftar" aria-pressed="false">{s.projects.list}</button></div>
+    </div>
+    <div class="kelompok" role="group" aria-label={s.project.category}><button data-r="" aria-pressed="true">{s.projects.all}</button>{RUMPUN.map((r) => <button data-r={r.id} aria-pressed="false">{nr(r)}</button>)}</div>
+    <div class="kosong" hidden><p>{s.projects.none}</p><button class="taut" style="min-height:2.75rem">{s.projects.clear}</button></div>
+    <div class="arena">
+      <div>
+        <div class="kisi100">{proyek.map((p, i) => { const d = p.data; return <a href={tautProyek(p.id)} data-buka data-n={d.nomor} data-r={rumpun(d.nomor).id} data-q={[d.judul_en, d.judul_id, j(p, 'industri'), j(p, 'kategori'), j(p, 'hasil'), ...j(p, 'framework')].join(' ').toLowerCase()} class:list={[d.status === 'done' && 'selesai']} style={`--d:${(i % 10) + Math.floor(i / 10)}`} aria-label={`${d.nomor}. ${j(p, 'judul')}`}>{d.nomor}</a>; })}</div>
+        <p style="margin-top:1.1rem;max-width:60ch">{s.projects.pickP}</p><div class="legenda"><span class="tanda">{s.projects.planned}</span><span class="tanda selesai">{s.projects.done}</span></div>
+        <p class="redup" style="margin-top:.6rem;font-size:.95rem">{s.projects.data}</p>
+      </div>
+      <div class="info" aria-live="polite"></div>
+    </div>
+    <ul class="daftar100" hidden style="margin-top:2rem">{proyek.map((p) => <li><a href={tautProyek(p.id)}><b>{p.data.nomor}</b><span>{j(p, 'judul')}</span><span class="redup">{j(p, 'industri')}</span><span class:list={['tanda', p.data.status === 'done' && 'selesai']}>{p.data.status === 'done' ? s.projects.done : s.projects.planned}</span></a></li>)}</ul>
+    {proyek.map((p) => <template id={`p${p.data.nomor}`}><p class="no">{p.data.nomor}</p><h3>{j(p, 'judul')}</h3><span class:list={['tanda', p.data.status === 'done' && 'selesai']}>{p.data.status === 'done' ? s.projects.done : s.projects.planned}</span><dl><div><dt>{s.project.output}</dt><dd>{j(p, 'hasil')}</dd></div><div><dt>{s.project.category}</dt><dd>{j(p, 'kategori')}</dd></div><div><dt>{s.project.industry}</dt><dd>{j(p, 'industri')}</dd></div></dl></template>)}
+    <div class="lembar"><p></p><a class="tombol" href={url('/', lang)} data-buka>{s.projects.open}</a></div>
+  </div></section>
+  <div class="muka"><canvas class="larut" data-ke="--bg" aria-hidden="true"></canvas></div>
+
+  <section class="lebar lain" style="padding-block:clamp(3rem,6vw,5rem) clamp(4rem,8vw,7rem)">
+    <div><Judul teks={s.extra.pub} /><ul class="pub">{PUBLIKASI.map((p) => <li><a href={p.url} {...luar}>{p.judul}</a><span>{p.di}, {p.tahun}</span></li>)}</ul></div>
+    <div><Judul teks={s.extra.skills} /><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.8rem 3rem">{KEAHLIAN.map((k) => <div class="kel" style="margin:0"><h3>{k.nama[lang]}</h3><p>{k.isi.join(', ')}</p></div>)}<div class="kel" style="margin:0"><h3>{s.extra.langs}</h3><p>{s.extra.langsV}</p></div></div></div>
+    <div class="sert"><Judul teks={s.extra.certs} /><ul>{SERTIFIKASI.map((c) => <li style="margin-top:.5rem">{c}</li>)}</ul></div>
+  </section>
+
+  <canvas class="larut" data-ke="--ac" aria-hidden="true"></canvas>
+  <section id="contact" class="emas"><div class="lebar kontak">
+    <div><Judul teks={s.contact.h} /><p>{s.contact.p}</p><div class="aksi"><a class="tombol" href={`mailto:${DIRI.email}`}>{s.contact.email}</a><a class="tombol garis" href={DIRI.linkedin} {...luar}>{s.contact.linkedin}</a></div></div>
+    <footer class="kaki"><span>{DIRI.nama}</span><a href={`mailto:${DIRI.email}`}>{DIRI.email}</a></footer>
+  </div></section>
+</Dasar>

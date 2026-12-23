@@ -1,0 +1,8 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import { t, url } from '../lib/i18n';
+const s = t('en'), i = t('id');
+---
+<Dasar lang="en" judul={s.e404.h} deskripsi={s.e404.p} path="/" tanpaIndeks>
+  <div class="lebar" style="min-height:100svh;display:grid;align-content:center;justify-items:start;gap:1.4rem"><h1 style="font-size:clamp(2.4rem,7vw,6rem);font-stretch:118%">{s.e404.h}</h1><p>{s.e404.p}</p><p lang="id" class="redup">{i.e404.h}. {i.e404.p}</p><a class="tombol" href={url('/')}>{s.e404.a}</a></div>
+</Dasar>

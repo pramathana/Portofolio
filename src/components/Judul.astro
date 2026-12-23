@@ -1,0 +1,6 @@
+---
+// Judul yang tiap katanya terbuka dari balik blok
+interface Props { teks: string; as?: 'h1' | 'h2'; id?: string }
+const { teks, as: Tag = 'h2', id } = Astro.props;
+---
+<Tag class="buka" id={id}>{teks.split(' ').map((k, i) => <><span class="k" style={`--i:${i}`}>{k}</span>{' '}</>)}</Tag>

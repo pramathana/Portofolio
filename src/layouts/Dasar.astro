@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { t, url, aset, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; judul: string; deskripsi: string; path: string; beranda?: boolean; tanpaIndeks?: boolean }
+const { lang, judul, deskripsi, path, beranda = false, tanpaIndeks = false } = Astro.props;
+const s = t(lang), lain: Lang = lang === 'en' ? 'id' : 'en';
+const penuh = (p: string) => new URL(p, Astro.site).href;
+const nav = [['#about', s.nav.about], ['#journey', s.nav.journey], ['#work', s.nav.work], ['#projects', s.nav.projects], ['#contact', s.nav.contact]];
+const tema = [['noir', 'Noir Gold', '#0e0e10', '#c9a24b'], ['mocha', 'Cream Mocha', '#f6efe6', '#a8643a'], ['forest', 'Forest Cream', '#0f2a24', '#d8c28a'], ['navy', 'Midnight Navy', '#0c1b33', '#8fb4e3'], ['ivory', 'Ivory Burgundy', '#f8f5f0', '#6e1f2f']];
+---
+<!doctype html>
+<html lang={lang} data-tema="noir">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{judul}</title>
+  <meta name="description" content={deskripsi} />
+  {tanpaIndeks && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={penuh(url(path, lang))} />
+  <link rel="alternate" hreflang="en" href={penuh(url(path, 'en'))} />
+  <link rel="alternate" hreflang="id" href={penuh(url(path, 'id'))} />
+  <meta property="og:type" content={beranda ? 'profile' : 'article'} />
+  <meta property="og:title" content={judul} />
+  <meta property="og:description" content={deskripsi} />
+  <meta property="og:url" content={penuh(url(path, lang))} />
+  <meta property="og:image" content={penuh(aset('/img/og.png'))} />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href={aset('/ikon.svg')} type="image/svg+xml" />
+  <script is:inline define:vars={{ beranda }}>
+    (() => {
+      const h = document.documentElement; h.classList.add('js');
+      try { const t = localStorage.getItem('tema'); if (t) h.dataset.tema = t; } catch {}
+      if (!beranda || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        if (sessionStorage.getItem('sesi')) return;
+        window.__intro = localStorage.getItem('pernah') ? 'singkat' : 'penuh';
+      } catch { window.__intro = 'penuh'; }
+      h.classList.add('intro');
+      window.__batasIntro = setTimeout(() => h.classList.remove('intro'), 9000); // pengaman kalau 3D gagal dimuat
+    })();
+  </script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="loncat" href="#isi">{s.nav.skip}</a>
+  <header class="kepala">
+    <a class="merek" href={url('/', lang)} aria-label={`Jesano, ${s.nav.home}`}><i aria-hidden="true">{Array.from({ length: 9 }, () => <b />)}</i>Jesano</a>
+    <nav aria-label={s.nav.menu}>{nav.map(([h, n]) => <a href={beranda ? h : url('/', lang) + h}>{n}</a>)}</nav>
+    <div class="alat">
+      <a href={url(path, lain)} hreflang={lain} lang={lain} aria-label={s.nav.lang}>{lain.toUpperCase()}</a>
+      <div class="pilih-tema">
+        <button class="ik tb-tema" aria-expanded="false" aria-label={s.nav.theme} title={s.nav.theme}><span class="swat" aria-hidden="true"><i style="background:var(--ac)" /><i style="background:var(--tx)" /><i style="background:var(--balok)" /><i style="background:var(--ac)" /></span></button>
+        <div class="laci" hidden>{tema.map(([i, n, a, b]) => <button data-pilih-tema={i} aria-pressed="false"><span class="swat" aria-hidden="true">{[b, a, a, b].map((w) => <i style={`--w:${w};background:${w};box-shadow:0 0 0 1px #8886`} />)}</span>{n}</button>)}</div>
+      </div>
+      <button class="ik tb-menu" aria-expanded="false" aria-label={s.nav.menu}><span class="garis-menu" /></button>
+    </div>
+  </header>
+  <main id="isi"><slot /></main>
+  <script>import '../scripts/halaman';</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+// Visual satu karya: gambar, atau diagram kecil yang bergerak
+import { aset, type Lang } from '../lib/i18n';
+import type { Karya } from '../data/diri';
+const { karya, lang, kontrol = false } = Astro.props as { karya: Karya; lang: Lang; kontrol?: boolean };
+const v = karya.visual, en = lang === 'en';
+const cobit = [['EDM03', en ? 'Risk optimisation' : 'Optimasi risiko'], ['APO12', en ? 'Managed risk' : 'Risiko terkelola'], ['DSS05', en ? 'Managed security services' : 'Layanan keamanan terkelola'], ['MEA03', en ? 'Compliance with external requirements' : 'Kepatuhan pada persyaratan eksternal']];
+const merah = [3, 8, 14, 17, 22, 29, 33, 36, 41, 46, 52, 55];
+---
+{v.jenis === 'gambar' && <img src={aset(v.src)} alt={v.alt[lang]} width="1440" height="900" loading="lazy" />}
+{v.jenis === 'video' && <video src={aset(v.src)} poster={aset(v.poster)} aria-label={v.alt[lang]} width="1280" height="720" muted loop playsinline preload="none" controls={kontrol}></video>}
+{v.jenis === 'cobit' && <div class="v-cobit">{cobit.map(([a, b]) => <div><b>{a}</b><span>{b}</span></div>)}</div>}
+{v.jenis === 'erp' && <div class="v-erp" role="img" aria-label={en ? 'Grid of access rights where risky cells are treated one by one' : 'Kisi hak akses dengan sel berisiko yang ditangani satu per satu'}>{Array.from({ length: 60 }, (_, i) => <i class:list={[merah.includes(i) && 'r']} style={`--i:${merah.indexOf(i)}`} />)}</div>}

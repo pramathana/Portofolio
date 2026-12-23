@@ -1,0 +1,17 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Rupa from './Rupa.astro';
+import { t, url, aset, type Lang } from '../lib/i18n';
+import { KARYA, type Karya } from '../data/diri';
+const { lang, karya: k } = Astro.props as { lang: Lang; karya: Karya };
+const s = t(lang), i = KARYA.indexOf(k), a = KARYA[(i + KARYA.length - 1) % KARYA.length], b = KARYA[(i + 1) % KARYA.length];
+---
+<Dasar lang={lang} judul={`${k.judul[lang]} | Jesano`} deskripsi={k.ringkas[lang]} path={`/work/${k.slug}/`}>
+  <div class="blok karya-hal"><div class="lebar"><a class="kembali" href={url('/', lang) + '#work'}>{s.work.back}</a><h1>{k.judul[lang]}</h1><p class="ringkas" style="margin-top:1.4rem">{k.ringkas[lang]}</p></div></div>
+  <div class="lebar dua">
+    <div><dl class="meta"><div><dt>{s.work.frames}</dt><dd><ul>{k.alat.map((x) => <li>{x}</li>)}</ul></dd></div></dl>{k.tautan && <a class="tombol" style="margin-top:1.8rem" href={k.tautan} target="_blank" rel="noopener">{s.work.live}</a>}</div>
+    <div><div class:list={['rupa-besar', k.visual.jenis === 'video' && 'film']}><Rupa karya={k} lang={lang} kontrol /></div><h2 style="margin-top:2.5rem">{s.work.did}</h2><ul class="butir">{k.butir[lang].map((x) => <li>{x}</li>)}</ul>
+      {k.galeri && <div class="galeri">{k.galeri.map((g) => <figure><img src={aset(g.src)} alt={g.ket[lang]} width="1440" height="900" loading="lazy" /><figcaption>{g.ket[lang]}</figcaption></figure>)}</div>}</div>
+  </div>
+  <div class="lebar akhir"><nav class="samping" aria-label={s.nav.work}><a data-buka href={url(`/work/${a.slug}/`, lang)}><span>{s.project.prev}</span><b>{a.judul[lang]}</b></a><a data-buka href={url(`/work/${b.slug}/`, lang)}><span>{s.project.next}</span><b>{b.judul[lang]}</b></a></nav></div>
+</Dasar>

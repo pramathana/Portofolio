@@ -1,0 +1,6 @@
+---
+import HalKarya from '../../../components/HalKarya.astro';
+import { KARYA } from '../../../data/diri';
+export const getStaticPaths = () => KARYA.map((karya) => ({ params: { slug: karya.slug }, props: { karya } }));
+---
+<HalKarya lang="id" karya={Astro.props.karya} />
