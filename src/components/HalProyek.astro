@@ -16,7 +16,7 @@ const { Content } = await render(p); const adaIsi = beres && !!p.body?.trim();
 const tgl = d.selesai && !isNaN(+new Date(d.selesai)) ? new Date(d.selesai).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 const nr = rumpun(d.nomor), luar = { target: '_blank', rel: 'noopener' };
 ---
-<Dasar lang={lang} judul={`${j(p, 'judul')} | Jesano`} deskripsi={ringkas || `${j(p, 'hasil')}. ${j(p, 'industri')}. ${j(p, 'framework').join(', ')}.`} path={`/projects/${p.id}/`}>
+<Dasar lang={lang} judul={`${j(p, 'judul')} | Limitless Project | Jesano`} deskripsi={ringkas || `${j(p, 'hasil')}. ${j(p, 'industri')}. ${j(p, 'framework').join(', ')}.`} path={`/projects/${p.id}/`}>
   <div class:list={['blok', beres && 'selesai']}><div class="lebar">
     <a class="kembali" href={url('/', lang) + '#projects'}>{s.project.back}</a>
     <div class="atas"><p class="no" aria-hidden="true">{d.nomor}</p><div class="peta-kecil" aria-hidden="true">{semua.map((x) => <i class:list={[x.data.status === 'done' && 'y', x === p || x.id === p.id ? 'ini' : '']} />)}</div></div>

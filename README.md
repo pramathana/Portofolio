@@ -1,6 +1,6 @@
 # Landing page portofolio Stefanus Jesano Pramathana
 
-Situs statis dua bahasa (Inggris dan Indonesia) dengan heatmap 3D berisi 100 proyek risiko.
+Situs statis dua bahasa (Inggris dan Indonesia) dengan heatmap 3D berisi **Limitless Project**, yaitu 100 proyek risiko.
 
 **Melihat di komputer:** klik dua kali `Buka Landing Page.bat`. Perubahan yang disimpan langsung terlihat di peramban.
 
@@ -34,7 +34,7 @@ Situs mengurus sisanya: balok menyala, penghitung naik, dan halaman proyek menam
 | Karir, karya unggulan, publikasi, keahlian, sertifikasi | `src/data/diri.ts` |
 | Judul bagian, tombol, dan kalimat lain | `src/lib/i18n.ts` |
 | Warna kelima tema | bagian atas `src/styles/global.css` |
-| Foto | `public/img/jesano.webp` (latar transparan, 1100 x 903) |
+| Foto | `public/img/jesano.webp` (latar transparan, 1408 x 1156) |
 | Tombol unduh CV | taruh CV **tanpa nomor HP** di `public/cv-web.pdf`; tombolnya muncul sendiri |
 
 ## Menayangkan
