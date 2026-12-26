@@ -11,7 +11,7 @@ const s = t(lang), i = KARYA.indexOf(k), a = KARYA[(i + KARYA.length - 1) % KARY
   <div class="lebar dua">
     <div><dl class="meta"><div><dt>{s.work.frames}</dt><dd><ul>{k.alat.map((x) => <li>{x}</li>)}</ul></dd></div></dl>{k.tautan && <a class="tombol" style="margin-top:1.8rem" href={k.tautan} target="_blank" rel="noopener">{s.work.live}</a>}</div>
     <div><div class:list={['rupa-besar', k.visual.jenis === 'video' && 'film']}><Rupa karya={k} lang={lang} kontrol /></div><h2 style="margin-top:2.5rem">{s.work.did}</h2><ul class="butir">{k.butir[lang].map((x) => <li>{x}</li>)}</ul>
-      {k.galeri && <div class="galeri">{k.galeri.map((g) => <figure><img src={aset(g.src)} alt={g.ket[lang]} width="1440" height="900" loading="lazy" /><figcaption>{g.ket[lang]}</figcaption></figure>)}</div>}</div>
+      {k.galeri && <div class="galeri">{k.galeri.map((g) => <figure><img src={aset(typeof g.src === 'string' ? g.src : g.src[lang])} alt={g.ket[lang]} width="1440" height="900" loading="lazy" /><figcaption>{g.ket[lang]}</figcaption></figure>)}</div>}</div>
   </div>
   <div class="lebar akhir"><nav class="samping" aria-label={s.nav.work}><a data-buka href={url(`/work/${a.slug}/`, lang)}><span>{s.project.prev}</span><b>{a.judul[lang]}</b></a><a data-buka href={url(`/work/${b.slug}/`, lang)}><span>{s.project.next}</span><b>{b.judul[lang]}</b></a></nav></div>
 </Dasar>
